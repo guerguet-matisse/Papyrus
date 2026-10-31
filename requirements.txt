@@ -1,0 +1,5 @@
+pypdf
+numpy
+requests
+fastembed
+customtkinter

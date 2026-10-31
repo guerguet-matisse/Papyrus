@@ -1,0 +1,19 @@
+# Données personnelles / générées à l'exécution
+docs/
+data/
+models/
+config.json
+erreur.log
+
+# Environnement et build
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+release/
+*.spec
+
+# Divers
+.idea/
+.vscode/
