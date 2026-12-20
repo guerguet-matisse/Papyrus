@@ -46,6 +46,35 @@ pip install -r requirements.txt
 python app_gui.py
 ```
 
+### Mode ligne de commande
+
+```bash
+python cli.py                                  # conversation
+python cli.py "Quels sont les horaires ?"      # une question
+python cli.py --sources-only "congés"          # recherche seule, sans IA
+```
+
+## 🎬 Démo rapide (2 minutes)
+
+Copie `exemples/reglement-interieur-demo.pdf` dans `docs/`, puis :
+
+```text
+$ python cli.py --sources-only "Combien de temps à l'avance poser ses congés ?"
+3 extraits indexés.
+
+[reglement-interieur-demo.pdf p.2] score=0.64
+Congés : toute demande de congés doit être déposée au moins 15 jours à l'avance
+auprès du responsable. Les congés d'été sont validés avant le 31 mars.
+```
+
+Le bon passage arrive en tête, avec le fichier et la page. Avec Ollama ou Claude, Papyrus rédige ensuite la réponse en citant cette source.
+
+## 💼 Cas d'usage en entreprise
+
+- Assistant interne qui répond sur le règlement, les procédures ou les fiches techniques
+- FAQ client alimentée par les documentations produit
+- Recherche rapide dans des contrats, devis ou comptes rendus
+
 ## 🧭 Utilisation
 
 1. Clique sur **＋ Ajouter des PDF** (ou dépose-les dans le dossier `docs/`).
@@ -90,6 +119,8 @@ Question ──► embedding ──► top-4 chunks (similarité cosinus) ◄─
 papyrus/
 ├── app_gui.py         # Interface graphique (CustomTkinter)
 ├── rag_core.py        # Moteur RAG : indexation, recherche, génération
+├── cli.py             # Mode ligne de commande
+├── exemples/          # PDF de démonstration
 ├── build_exe.bat      # Installation + création de l'.exe
 ├── requirements.txt
 └── (créés à l'exécution)
